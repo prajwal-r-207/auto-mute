@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPL Ad Auto-Muter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cricket ball -->
+            <circle cx="12" cy="12" r="9" fill="#c62828" stroke="#ef5350" stroke-width="0.5"/>
+            <path d="M12 3C12 3 9 6 9 12S12 21 12 21" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.6"/>
+            <path d="M12 3C12 3 15 6 15 12S12 21 12 21" stroke="white" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.6"/>
+            <!-- Mute slash -->
+            <line x1="5" y1="5" x2="19" y2="19" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <!-- Speaker icon (simplified) -->
+            <path d="M8 9.5v5M10.5 8v8M13 6.5v11" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">IPL Ad Muter</span>
+          <span class="logo-sub">JioHotstar</span>
+        </div>
+      </div>
+      <label class="toggle" id="toggleLabel" title="Enable or disable auto-muting">
+        <input type="checkbox" id="enableToggle" checked />
+        <span class="toggle-slider"></span>
+      </label>
+    </header>
+
+    <!-- Status Card -->
+    <div class="status-card" id="statusCard">
+      <div class="status-icon-wrap" id="statusIconWrap">
+        <div class="status-icon" id="statusIcon">🔊</div>
+      </div>
+      <div class="status-text">
+        <div class="status-label" id="statusLabel">Streaming</div>
+        <div class="status-sublabel" id="statusSublabel">Audio active</div>
+      </div>
+      <div class="status-pulse" id="statusPulse"></div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value" id="adCount">0</div>
+        <div class="stat-label">Ads muted<br/>this session</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <div class="stat-value" id="detectionMethod">—</div>
+        <div class="stat-label">Last detection<br/>method</div>
+      </div>
+    </div>
+
+    <!-- Not Supported Notice (shown when not on Hotstar) -->
+    <div class="notice" id="notSupported" style="display:none;">
+      <span class="notice-icon">ℹ️</span>
+      <span>Navigate to <strong>hotstar.com</strong> or <strong>jiocinema.com</strong> to activate.</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="footer-platforms">Hotstar &nbsp;·&nbsp; JioCinema</span>
+      <span class="footer-version">v1.0.0</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

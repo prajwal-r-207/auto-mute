@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "IPL Ad Auto-Muter",
+  "version": "1.0.0",
+  "description": "Automatically mutes ads during IPL live streams on JioHotstar and unmutes when content resumes.",
+
+  "permissions": ["tabs", "storage", "scripting"],
+  "host_permissions": [
+    "*://*.hotstar.com/*",
+    "*://*.jiocinema.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.hotstar.com/*",
+        "*://*.jiocinema.com/*"
+      ],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.hotstar.com/*",
+        "*://*.jiocinema.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "web_accessible_resources": []
+}
